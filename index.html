@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoMatrix - Binary Clock System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hackathon-header">
+        <div class="logo">⚡ ChronoMatrix</div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a onclick="scrollToSection('clock')">Clock</a></li>
+                <li><a onclick="scrollToSection('tutorial')">Tutorial</a></li>
+                <li><a onclick="showStats()">Stats</a></li>
+                <li><a onclick="toggleFullscreen()">Fullscreen</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="main-container">
+        <section class="hero-section">
+            <h1 class="hero-title">ChronoMatrix</h1>
+            <p class="hero-subtitle">
+                Revolutionary Binary Time Visualization System • Real-time Binary Clock with Advanced Analytics • 
+                Built for Developers, Designers, and Binary Enthusiasts
+            </p>
+        </section>
+
+        <div class="clock-dashboard" id="clock">
+            <div class="stats-panel">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">📊 Live Statistics</h3>
+                
+                <div class="stats-item">
+                    <div class="stats-label">System Uptime</div>
+                    <div class="stats-value" id="uptime">00:00:00</div>
+                </div>
+                
+                <div class="stats-item">
+                    <div class="stats-label">Binary Updates</div>
+                    <div class="stats-value" id="updates">0</div>
+                </div>
+                
+                <div class="stats-item">
+                    <div class="stats-label">Active Bits</div>
+                    <div class="stats-value" id="activeBits">0/24</div>
+                </div>
+                
+                <div class="stats-item">
+                    <div class="stats-label">Current Timezone</div>
+                    <div class="stats-value" id="timezone">UTC</div>
+                </div>
+            </div>
+
+            <div class="main-clock">
+                <div class="digital-display" id="digitalTime">00:00:00</div>
+                
+                <div class="binary-matrix">
+                    <div class="time-column">
+                        <div class="column-header">HOURS</div>
+                        <div class="binary-group">
+                            <div class="digit-label">Tens</div>
+                            <div class="binary-bits" data-digit="h-tens">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                        <div class="binary-group">
+                            <div class="digit-label">Ones</div>
+                            <div class="binary-bits" data-digit="h-ones">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-column">
+                        <div class="column-header">MINUTES</div>
+                        <div class="binary-group">
+                            <div class="digit-label">Tens</div>
+                            <div class="binary-bits" data-digit="m-tens">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                        <div class="binary-group">
+                            <div class="digit-label">Ones</div>
+                            <div class="binary-bits" data-digit="m-ones">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-column">
+                        <div class="column-header">SECONDS</div>
+                        <div class="binary-group">
+                            <div class="digit-label">Tens</div>
+                            <div class="binary-bits" data-digit="s-tens">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                        <div class="binary-group">
+                            <div class="digit-label">Ones</div>
+                            <div class="binary-bits" data-digit="s-ones">
+                                <div class="binary-bit" data-value="8"><div class="bit-value">8</div>0</div>
+                                <div class="binary-bit" data-value="4"><div class="bit-value">4</div>0</div>
+                                <div class="binary-bit" data-value="2"><div class="bit-value">2</div>0</div>
+                                <div class="binary-bit" data-value="1"><div class="bit-value">1</div>0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">🎨 Customization</h3>
+                
+                <div class="control-item">
+                    <div class="control-label">Display Mode</div>
+                    <button class="mode-toggle" id="modeToggle" onclick="toggleMode()">24H Format</button>
+                </div>
+                
+                <div class="control-item">
+                    <div class="control-label">Theme Selection</div>
+                    <div class="theme-selector">
+                        <button class="theme-btn ocean-theme active" onclick="setTheme('ocean')"></button>
+                        <button class="theme-btn matrix-theme" onclick="setTheme('matrix')"></button>
+                        <button class="theme-btn cyber-theme" onclick="setTheme('cyber')"></button>
+                        <button class="theme-btn sunset-theme" onclick="setTheme('sunset')"></button>
+                    </div>
+                </div>
+                
+                <div class="control-item">
+                    <button class="mode-toggle" onclick="exportData()">📁 Export Data</button>
+                </div>
+                
+                <div class="control-item">
+                    <button class="mode-toggle" onclick="shareProject()">🔗 Share Project</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="tutorial-section" id="tutorial">
+            <h2 style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">
+                🎓 How Binary Time Works
+            </h2>
+            <p style="text-align: center; color: #ccc; font-size: 1.1rem; margin-bottom: 2rem;">
+                Master the art of reading time in binary format with our interactive guide
+            </p>
+            
+            <div class="tutorial-grid">
+                <div class="tutorial-card">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">📘 Binary Basics</h3>
+                    <p>Each decimal digit (0-9) is converted to 4-bit binary. The positions represent powers of 2: 8, 4, 2, 1 from top to bottom.</p>
+                    <div style="margin-top: 1rem; font-family: monospace; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: 8px;">
+                        Example: 7 = 0111<br>
+                        8×0 + 4×1 + 2×1 + 1×1 = 7
+                    </div>
+                </div>
+                
+                <div class="tutorial-card">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">🕐 Reading Time</h3>
+                    <p>Time 14:35:42 becomes:</p>
+                    <ul style="color: #ccc; margin: 1rem 0; line-height: 1.6;">
+                        <li><strong>Hours:</strong> 1(0001) 4(0100)</li>
+                        <li><strong>Minutes:</strong> 3(0011) 5(0101)</li>
+                        <li><strong>Seconds:</strong> 4(0100) 2(0010)</li>
+                    </ul>
+                </div>
+                
+                <div class="tutorial-card">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">⚡ Advanced Features</h3>
+                    <ul style="color: #ccc; line-height: 1.8;">
+                        <li>🔄 Real-time updates every second</li>
+                        <li>📊 Live system statistics</li>
+                        <li>🎨 Multiple theme options</li>
+                        <li>📱 Responsive design</li>
+                        <li>🌍 Timezone detection</li>
+                        <li>📁 Data export functionality</li>
+                    </ul>
+                </div>
+                
+                <div class="tutorial-card">
+                    <h3 style="color: var(--secondary); margin-bottom: 1rem;">🏆 Hackathon Innovation</h3>
+                    <p>This project demonstrates:</p>
+                    <ul style="color: #ccc; line-height: 1.8;">
+                        <li>🔬 Educational technology</li>
+                        <li>🎯 User experience design</li>
+                        <li>⚡ Performance optimization</li>
+                        <li>🎨 Modern web standards</li>
+                        <li>📐 Mathematical visualization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 ChronoMatrix | Built with ❤️ for Binary Time Enthusiasts | Hackathon Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
